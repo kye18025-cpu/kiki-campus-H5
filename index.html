@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>kiki · 校招 HR @ NVIDIA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="kiki · 英伟达校招 HR · 连接优秀候选人与前沿科技的桥梁"
+  />
+  <style>
+    :root {
+      --nv-green: #76b900;
+      --bg-dark: #050608;
+      --bg-card: rgba(17, 24, 39, 0.92);
+      --text-main: #f9fafb;
+      --text-sub: #9ca3af;
+      --border-subtle: rgba(156, 163, 175, 0.4);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.5);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        system-ui, -sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(118, 185, 0, 0.18), transparent 55%),
+        radial-gradient(circle at bottom, rgba(15, 23, 42, 0.9), #020617);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(
+          135deg,
+          rgba(148, 163, 184, 0.12),
+          transparent
+        ),
+        rgba(15, 23, 42, 0.9);
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      padding: 28px 22px;
+      backdrop-filter: blur(22px);
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 32px 32px 28px;
+      }
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+      padding-bottom: 18px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #e5f5c2, #4d7c0f);
+      border: 2px solid rgba(250, 250, 250, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f9fafb;
+      flex-shrink: 0;
+    }
+
+    .headline {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name {
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .name span.tag {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(118, 185, 0, 0.8);
+      color: #e5f7c2;
+      background: rgba(34, 197, 94, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .role-line {
+      font-size: 14px;
+      color: var(--text-sub);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-line strong {
+      color: #e5e7eb;
+    }
+
+    .pill-badge {
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 18px 18px 16px;
+    }
+
+    section + section {
+      margin-top: 12px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--nv-green);
+      box-shadow: 0 0 10px rgba(118, 185, 0, 0.9);
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-sub);
+    }
+
+    .highlight {
+      color: #e5e7eb;
+    }
+
+    .key-points {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    .key-points li {
+      font-size: 13px;
+      color: var(--text-sub);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    .key-points li::before {
+      content: "•";
+      color: var(--nv-green);
+      margin-top: 1px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: #e5e7eb;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 4px;
+    }
+
+    .contact-list li {
+      font-size: 13px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--nv-green);
+      box-shadow: 0 0 6px rgba(118, 185, 0, 0.9);
+    }
+
+    a {
+      color: var(--nv-green);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .qr-block {
+      margin-top: 10px;
+      padding: 10px 12px 12px;
+      border-radius: 16px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .qr-title {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    .qr-tip {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .qr-img {
+      max-width: 220px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: #ffffff;
+      display: block;
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="avatar">K</div>
+      <div class="headline">
+        <div class="name">
+          kiki
+          <span class="tag">Campus Recruiting HR</span>
+        </div>
+        <div class="role-line">
+          <span>职业：<strong>校招 HR</strong></span>
+          <span>｜</span>
+          <span>公司：<strong>NVIDIA 英伟达</strong></span>
+          <span class="pill-badge">连接人才 × 前沿科技</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 左侧：个人介绍 & 招聘理念 -->
+      <div>
+        <section>
+          <h2 class="section-title">About Me · 关于我</h2>
+          <p>
+            我是 <span class="highlight">kiki</span>，目前在
+            <span class="highlight">NVIDIA（英伟达）</span>担任
+            <span class="highlight">校招 HR</span>。专注面向应届生与实习生的招聘，
+            喜欢和年轻的候选人沟通，帮助他们找到与自己潜力、兴趣都匹配的岗位。
+          </p>
+          <p style="margin-top: 8px;">
+            在工作中，我既代表公司寻找下一代的优秀人才，也尽力成为候选人的“翻译器”和“导航”，
+            用清晰、真诚的信息，让大家更好地了解团队、岗位和发展路径。
+          </p>
+        </section>
+
+        <section>
+          <h2 class="section-title">Hiring Focus · 招聘方向</h2>
+          <p>主要聚焦以下类型的校招与实习岗位：</p>
+          <ul class="key-points">
+            <li>技术类岗位：算法、软件开发、芯片相关方向等</li>
+            <li>工程类岗位：系统、平台、测试等工程团队</li>
+            <li>业务与职能支持岗位：根据业务需求开放相应 Headcount</li>
+          </ul>
+          <p style="margin-top: 6px;">
+            如果你对 <span class="highlight">AI / GPU / 高性能计算 / 自动驾驶</span>
+            等方向感兴趣，欢迎和我聊聊。
+          </p>
+        </section>
+      </div>
+
+      <!-- 右侧：候选人信息 & 联系方式 -->
+      <div>
+        <section>
+          <h2 class="section-title">For Candidates · 给候选人的话</h2>
+          <p>
+            无论你是大一大二在探索方向，还是即将毕业在准备校招，
+            都欢迎你保持好奇、多问问题、主动了解行业与岗位。
+          </p>
+          <ul class="key-points">
+            <li>简历尽量<span class="highlight">突出你的“真实能力”</span>，不是堆砌名词</li>
+            <li>面试时更看重<span class="highlight">思考方式、动机与潜力</span></li>
+            <li>不会有人“完美无缺”，但真诚、清晰和充分准备会让你非常加分</li>
+          </ul>
+          <div class="chip-row">
+            <span class="chip">应届生招聘</span>
+            <span class="chip">实习机会</span>
+            <span class="chip">校招答疑</span>
+            <span class="chip">职业发展聊天</span>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title">Contact · 联系方式</h2>
+          <p>你可以通过以下方式与我取得联系：</p>
+          <ul class="contact-list">
+            <li>
+              <span class="dot"></span>
+              邮箱：<span class="highlight">zhiqiy@nvidia.com</span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              说明：校招相关问题、岗位咨询、简历交流都可以邮件联系我
+            </li>
+          </ul>
+
+          <div class="qr-block">
+            <div class="qr-title">微信 · 扫码加我为好友</div>
+            <img
+              src="wechat-qrcode.jpg"
+              alt="kiki 的微信二维码"
+              class="qr-img"
+            />
+            <p class="qr-tip">
+              添加时可备注：<span class="highlight">学校 / 专业 / 方向 + 校招</span>，
+              方便我更快认识你。
+            </p>
+          </div>
+
+          <p style="margin-top: 8px; font-size: 12px;">
+            * 如在公司/官网展示，可按需要隐藏微信，仅保留邮箱联系。
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      © <span id="year"></span> kiki · Campus Recruiting HR @ NVIDIA
+    </footer>
+  </main>
+
+  <script>
+    // 自动显示当前年份
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
